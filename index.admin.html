@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PackMate Admin — Saran & Masukan</title>
+    <!-- Favicon Monogram P Koper PackMate -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='16' fill='%23134e4a'/%3E%3Cpath d='M22 48V18C22 15.7909 23.7909 14 26 14H36C42.6274 14 48 19.3726 48 26C48 32.6274 42.6274 38 36 38H22' stroke='%2314b8a6' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='35' cy='26' r='4' fill='%23f97316'/%3E%3C/svg%3E">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            900: '#134e4a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f4fbfa;
+            background-image: radial-gradient(circle at 10% 10%, rgba(20, 184, 166, 0.08) 0%, transparent 40%);
+            min-height: 100vh;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-ocean-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl overflow-hidden shadow-md shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="40" height="40" fill="none">
+                        <rect width="64" height="64" rx="16" fill="#134e4a"/>
+                        <path d="M22 48V18C22 15.7909 23.7909 14 26 14H36C42.6274 14 48 19.3726 48 26C48 32.6274 42.6274 38 36 38H22" stroke="#14b8a6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="35" cy="26" r="4" fill="#f97316"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg leading-none text-slate-900">Pack<span class="text-ocean-600">Mate</span> <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-900 text-white ml-1 align-middle">ADMIN</span></h1>
+                    <p class="text-[11px] font-medium text-slate-500 mt-0.5">Dashboard Saran & Masukan</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="conn-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 text-amber-700 text-xs font-bold border border-amber-200">
+                    <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                    Menghubungkan...
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+        <!-- Stats Cards -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+                <div class="text-xs font-bold text-slate-500 uppercase tracking-wide">Total Masuk</div>
+                <div id="stat-total" class="text-3xl font-extrabold text-slate-900 mt-1">0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-sky-100 shadow-sm">
+                <div class="text-xs font-bold text-sky-600 uppercase tracking-wide">Baru</div>
+                <div id="stat-baru" class="text-3xl font-extrabold text-sky-700 mt-1">0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-amber-100 shadow-sm">
+                <div class="text-xs font-bold text-amber-600 uppercase tracking-wide">Dibaca</div>
+                <div id="stat-dibaca" class="text-3xl font-extrabold text-amber-700 mt-1">0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-emerald-100 shadow-sm">
+                <div class="text-xs font-bold text-emerald-600 uppercase tracking-wide">Selesai</div>
+                <div id="stat-selesai" class="text-3xl font-extrabold text-emerald-700 mt-1">0</div>
+            </div>
+        </section>
+
+        <!-- Filters & Search -->
+        <section class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-100 shadow-sm flex flex-col md:flex-row gap-3 md:items-center justify-between">
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="setFilter('semua')" id="filter-semua" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-ocean-600 text-white transition-colors">Semua</button>
+                <button type="button" onclick="setFilter('baru')" id="filter-baru" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">Baru</button>
+                <button type="button" onclick="setFilter('dibaca')" id="filter-dibaca" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">Dibaca</button>
+                <button type="button" onclick="setFilter('selesai')" id="filter-selesai" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">Selesai</button>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+                <select id="category-filter" onchange="renderFeedbacks()" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 outline-none focus:border-ocean-500">
+                    <option value="semua">Semua Kategori</option>
+                    <option value="Fitur">Usulan Fitur</option>
+                    <option value="Bug">Laporan Bug</option>
+                    <option value="Tampilan">Tampilan</option>
+                    <option value="Lainnya">Lainnya</option>
+                </select>
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="search-input" oninput="renderFeedbacks()" placeholder="Cari nama atau pesan..." class="w-full sm:w-56 pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-ocean-500 outline-none text-xs font-medium">
+                </div>
+            </div>
+        </section>
+
+        <!-- Feedback List -->
+        <section id="feedback-list" class="space-y-4">
+            <div class="bg-white rounded-3xl p-10 text-center border border-slate-100 text-slate-400 text-sm">
+                Memuat data saran & masukan...
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Delete Modal -->
+    <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4 fade-in">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
+                <i data-lucide="trash-2" class="w-6 h-6"></i>
+            </div>
+            <div class="text-center">
+                <h4 class="font-extrabold text-lg text-slate-900">Hapus Masukan Ini?</h4>
+                <p class="text-sm text-slate-500 mt-1">Data yang sudah dihapus tidak dapat dikembalikan.</p>
+            </div>
+            <div class="flex gap-3 pt-2">
+                <button type="button" onclick="closeDeleteModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Batal</button>
+                <button type="button" onclick="confirmDelete()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-5 py-3 rounded-2xl bg-slate-900 text-white text-sm font-semibold shadow-xl">
+        <span id="toast-msg">Berhasil!</span>
+    </div>
+
+    <script>
+        let allFeedbacks = [];
+        let currentFilter = 'semua';
+        let deleteTargetId = null;
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatDate(ts) {
+            if (!ts) return '-';
+            try {
+                return new Date(ts).toLocaleString('id-ID', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            } catch {
+                return '-';
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2400);
+        }
+
+        function setFilter(status) {
+            currentFilter = status;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors';
+            });
+            const activeBtn = document.getElementById(`filter-${status}`);
+            if (activeBtn) {
+                activeBtn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-ocean-600 text-white transition-colors';
+            }
+            renderFeedbacks();
+        }
+
+        function openDeleteModal(id) {
+            deleteTargetId = id;
+            const modal = document.getElementById('delete-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDeleteModal() {
+            deleteTargetId = null;
+            const modal = document.getElementById('delete-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function confirmDelete() {
+            if (!deleteTargetId || typeof window.deletePackMateFeedback !== 'function') return;
+            const id = deleteTargetId;
+            closeDeleteModal();
+            try {
+                await window.deletePackMateFeedback(id);
+                showToast('Masukan berhasil dihapus.');
+            } catch (e) {
+                console.error(e);
+                showToast('Gagal menghapus masukan.');
+            }
+        }
+
+        async function changeStatus(id, newStatus) {
+            if (typeof window.updatePackMateFeedbackStatus !== 'function') return;
+            try {
+                await window.updatePackMateFeedbackStatus(id, newStatus);
+                showToast(`Status diubah ke "${newStatus}".`);
+            } catch (e) {
+                console.error(e);
+                showToast('Gagal memperbarui status.');
+            }
+        }
+
+        function getCategoryBadgeClass(cat) {
+            if (cat === 'Bug') return 'bg-rose-50 text-rose-700 border-rose-200';
+            if (cat === 'Fitur') return 'bg-indigo-50 text-indigo-700 border-indigo-200';
+            if (cat === 'Tampilan') return 'bg-amber-50 text-amber-700 border-amber-200';
+            return 'bg-slate-100 text-slate-700 border-slate-200';
+        }
+
+        function getStatusBadgeClass(status) {
+            if (status === 'selesai') return 'bg-emerald-100 text-emerald-800';
+            if (status === 'dibaca') return 'bg-amber-100 text-amber-800';
+            return 'bg-sky-100 text-sky-800';
+        }
+
+        function updateStats() {
+            document.getElementById('stat-total').textContent = allFeedbacks.length;
+            document.getElementById('stat-baru').textContent = allFeedbacks.filter(f => (f.status || 'baru') === 'baru').length;
+            document.getElementById('stat-dibaca').textContent = allFeedbacks.filter(f => f.status === 'dibaca').length;
+            document.getElementById('stat-selesai').textContent = allFeedbacks.filter(f => f.status === 'selesai').length;
+        }
+
+        function renderFeedbacks() {
+            updateStats();
+            const container = document.getElementById('feedback-list');
+            const catFilter = document.getElementById('category-filter').value;
+            const search = document.getElementById('search-input').value.toLowerCase().trim();
+
+            const filtered = allFeedbacks
+                .filter(f => currentFilter === 'semua' || (f.status || 'baru') === currentFilter)
+                .filter(f => catFilter === 'semua' || f.category === catFilter)
+                .filter(f => !search || (f.name || '').toLowerCase().includes(search) || (f.message || '').toLowerCase().includes(search));
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl p-10 text-center border border-slate-100 space-y-2">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+                            <i data-lucide="inbox" class="w-6 h-6"></i>
+                        </div>
+                        <p class="font-bold text-slate-700 text-sm">Belum ada saran & masukan</p>
+                        <p class="text-xs text-slate-400">Masukan yang dikirim dari website utama PackMate akan muncul otomatis di sini.</p>
+                    </div>
+                `;
+                if (window.lucide) lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const status = item.status || 'baru';
+                return `
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-100 shadow-sm space-y-4 fade-in">
+                        <div class="flex flex-wrap items-start justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-extrabold text-slate-900 text-sm sm:text-base">${escapeHtml(item.name || 'Anonim')}</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${getCategoryBadgeClass(item.category)}">${escapeHtml(item.category || 'Lainnya')}</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase ${getStatusBadgeClass(status)}">${escapeHtml(status)}</span>
+                            </div>
+                            <span class="text-xs text-slate-400 font-medium">${formatDate(item.createdAt)}</span>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line bg-slate-50/80 p-4 rounded-2xl border border-slate-100">${escapeHtml(item.message)}</p>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="changeStatus('${item.id}', 'baru')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors ${status === 'baru' ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-sky-50'}">Baru</button>
+                                <button type="button" onclick="changeStatus('${item.id}', 'dibaca')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors ${status === 'dibaca' ? 'bg-amber-500 text-white border-amber-500' : 'bg-white text-slate-600 border-slate-200 hover:bg-amber-50'}">Dibaca</button>
+                                <button type="button" onclick="changeStatus('${item.id}', 'selesai')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors ${status === 'selesai' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-emerald-50'}">Selesai</button>
+                            </div>
+                            <button type="button" onclick="openDeleteModal('${item.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 transition-colors">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                <span>Hapus</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        window.onFeedbackSnapshot = (list) => {
+            // Urutkan dari yang terbaru di memori JS
+            allFeedbacks = list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            renderFeedbacks();
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
+
+    <!-- Firebase Module for PackMate Admin -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, onSnapshot, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'packmate-default-app';
+        // Gunakan firebaseConfig yang SAMA persis dengan index.html agar kedua website terhubung ke project PackMate yang sama
+        const firebaseConfig = typeof __firebase_config !== 'undefined'
+            ? JSON.parse(__firebase_config)
+            : {
+                apiKey: "YOUR_API_KEY",
+                authDomain: "YOUR_PROJECT.firebaseapp.com",
+                projectId: "YOUR_PROJECT_ID",
+                storageBucket: "YOUR_PROJECT.appspot.com",
+                messagingSenderId: "YOUR_SENDER_ID",
+                appId: "YOUR_APP_ID"
+            };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const badge = document.getElementById('conn-badge');
+
+        function setConnStatus(ok, text) {
+            if (!badge) return;
+            if (ok) {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200';
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> ${text}`;
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 text-xs font-bold border border-rose-200';
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span> ${text}`;
+            }
+        }
+
+        async function startAdmin() {
+            let user = null;
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    user = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    user = cred.user;
+                }
+            } catch (e) {
+                console.error('Auth admin gagal:', e);
+                setConnStatus(false, 'Auth Gagal');
+                return;
+            }
+
+            if (!user) return;
+            setConnStatus(true, 'Live Terhubung');
+
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'packmate_feedbacks');
+            onSnapshot(
+                colRef,
+                (snapshot) => {
+                    const list = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                    if (typeof window.onFeedbackSnapshot === 'function') {
+                        window.onFeedbackSnapshot(list);
+                    }
+                },
+                (err) => {
+                    console.error('Snapshot error:', err);
+                    setConnStatus(false, 'Koneksi Terputus');
+                }
+            );
+
+            window.updatePackMateFeedbackStatus = async (id, status) => {
+                if (!user) return;
+                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'packmate_feedbacks', id);
+                await updateDoc(ref, { status });
+            };
+
+            window.deletePackMateFeedback = async (id) => {
+                if (!user) return;
+                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'packmate_feedbacks', id);
+                await deleteDoc(ref);
+            };
+        }
+
+        startAdmin();
+    </script>
+</body>
+</html>
