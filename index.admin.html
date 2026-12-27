@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PackMate Admin — Saran & Masukan</title>
-    <!-- Favicon Monogram P Koper PackMate -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='16' fill='%23134e4a'/%3E%3Cpath d='M22 48V18C22 15.7909 23.7909 14 26 14H36C42.6274 14 48 19.3726 48 26C48 32.6274 42.6274 38 36 38H22' stroke='%2314b8a6' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='35' cy='26' r='4' fill='%23f97316'/%3E%3C/svg%3E">
+    <!-- Favicon Logo P Koper + Pin Lokasi PackMate -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='64' y2='64' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%230b5f5a'/%3E%3Cstop offset='1' stop-color='%2312a89d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M25 18V12.5C25 10.567 26.567 9 28.5 9H35.5C37.433 9 39 10.567 39 12.5V18' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M20 50V26C20 20.477 24.477 16 30 16H35C42.18 16 48 21.82 48 29C48 36.18 42.18 42 35 42H30C27.79 42 26 43.79 26 46V50' stroke='white' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='23' cy='53' r='2.5' fill='white'/%3E%3Cpath d='M35 23C31.686 23 29 25.686 29 29C29 33.4 35 39 35 39C35 39 41 33.4 41 29C41 25.686 38.314 23 35 23Z' fill='%23ff6b3d'/%3E%3Ccircle cx='35' cy='29' r='2.4' fill='%230e8a81'/%3E%3C/svg%3E">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -57,11 +57,25 @@
     <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-ocean-100">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl overflow-hidden shadow-md shrink-0">
+                <!-- Logo P Koper + Pin Lokasi PackMate -->
+                <div class="w-10 h-10 rounded-xl overflow-hidden shadow-md shadow-ocean-900/20 shrink-0">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="40" height="40" fill="none">
-                        <rect width="64" height="64" rx="16" fill="#134e4a"/>
-                        <path d="M22 48V18C22 15.7909 23.7909 14 26 14H36C42.6274 14 48 19.3726 48 26C48 32.6274 42.6274 38 36 38H22" stroke="#14b8a6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle cx="35" cy="26" r="4" fill="#f97316"/>
+                        <defs>
+                            <linearGradient id="pmGradAdmin" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#0b5f5a"/>
+                                <stop offset="1" stop-color="#12a89d"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="64" height="64" rx="16" fill="url(#pmGradAdmin)"/>
+                        <!-- Gagang Koper -->
+                        <path d="M25 18V12.5C25 10.567 26.567 9 28.5 9H35.5C37.433 9 39 10.567 39 12.5V18" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Bodi Huruf P Koper -->
+                        <path d="M20 50V26C20 20.477 24.477 16 30 16H35C42.18 16 48 21.82 48 29C48 36.18 42.18 42 35 42H30C27.79 42 26 43.79 26 46V50" stroke="white" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Kaki / Roda Kecil -->
+                        <circle cx="23" cy="53" r="2.5" fill="white"/>
+                        <!-- Pin Lokasi Coral -->
+                        <path d="M35 23C31.686 23 29 25.686 29 29C29 33.4 35 39 35 39C35 39 41 33.4 41 29C41 25.686 38.314 23 35 23Z" fill="#ff6b3d"/>
+                        <circle cx="35" cy="29" r="2.4" fill="#0e8a81"/>
                     </svg>
                 </div>
                 <div>
