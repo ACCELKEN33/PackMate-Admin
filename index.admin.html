@@ -338,16 +338,17 @@
         import { getFirestore, collection, onSnapshot, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'packmate-default-app';
-        // Gunakan firebaseConfig yang SAMA persis dengan index.html agar kedua website terhubung ke project PackMate yang sama
+        // Konfigurasi Firebase asli project PackMate (sama persis dengan index.html)
         const firebaseConfig = typeof __firebase_config !== 'undefined'
             ? JSON.parse(__firebase_config)
             : {
-                apiKey: "YOUR_API_KEY",
-                authDomain: "YOUR_PROJECT.firebaseapp.com",
-                projectId: "YOUR_PROJECT_ID",
-                storageBucket: "YOUR_PROJECT.appspot.com",
-                messagingSenderId: "YOUR_SENDER_ID",
-                appId: "YOUR_APP_ID"
+                apiKey: "AIzaSyCp6Zcy_UMh7d1M3q7PtHRcTIa4Lp1mdCs",
+                authDomain: "packmate---paki-ai.firebaseapp.com",
+                projectId: "packmate---paki-ai",
+                storageBucket: "packmate---paki-ai.firebasestorage.app",
+                messagingSenderId: "107622391667",
+                appId: "1:107622391667:web:fbce0384b732d0ed2e6f06",
+                measurementId: "G-0BJ8ESP07L"
             };
 
         const app = initializeApp(firebaseConfig);
